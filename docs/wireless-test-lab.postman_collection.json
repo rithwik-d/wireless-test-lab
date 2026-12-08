@@ -1,0 +1,29 @@
+{
+  "info": {
+    "name": "Wireless Test Lab",
+    "description": "Run the requests in order against a new Wireless Test Lab process.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://127.0.0.1:5050"},
+    {"key": "stationId", "value": "lte-01"}
+  ],
+  "item": [
+    {"name": "List stations", "request": {"method": "GET", "url": "{{baseUrl}}/api/stations"}},
+    {
+      "name": "Configure the LTE bench",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/stations/{{stationId}}/configuration",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"radio\": \"LTE\",\n  \"band\": \"B4\",\n  \"scenario\": \"Throughput baseline\"\n}", "options": {"raw": {"language": "json"}}}
+      }
+    },
+    {"name": "Start a run", "request": {"method": "POST", "url": "{{baseUrl}}/api/stations/{{stationId}}/actions/start"}},
+    {"name": "Simulate a fault", "request": {"method": "POST", "url": "{{baseUrl}}/api/stations/{{stationId}}/actions/crash"}},
+    {"name": "Recover the station", "request": {"method": "POST", "url": "{{baseUrl}}/api/stations/{{stationId}}/actions/recover"}},
+    {"name": "Start another run", "request": {"method": "POST", "url": "{{baseUrl}}/api/stations/{{stationId}}/actions/start"}},
+    {"name": "Stop the run", "request": {"method": "POST", "url": "{{baseUrl}}/api/stations/{{stationId}}/actions/stop"}},
+    {"name": "Read station logs", "request": {"method": "GET", "url": "{{baseUrl}}/api/stations/{{stationId}}/logs"}}
+  ]
+}
